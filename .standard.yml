@@ -8,8 +8,7 @@ setup: done
 license: CC-BY-4.0
 content_language: es
 github:
-  description: Template to build a UTEM thesis defense presentation with Claude Code, from a catalog of slides based on a
-    real defense.
+  description: Plantilla para preparar las láminas, el guion y los ensayos de tu defensa de título en la UTEM.
   homepage: ''
   topics:
   - documentation
