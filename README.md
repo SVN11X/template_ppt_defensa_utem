@@ -1,64 +1,77 @@
-# template_ppt_defensa_utem
+[Read this page in English](README.en.md)
 
-A template to build a UTEM thesis defense presentation with Claude Code, from a catalog of slides based on a real defense.
+# Plantilla para tu defensa de título en la UTEM
 
-**Guía en español: [content/00-guia.md](content/00-guia.md).**
+Te ayuda a preparar las láminas, lo que vas a decir y los ensayos de tu defensa.
 
-## For whom
+![Tres pasos: entregas tu tesis, la IA escribe un borrador y tú lo revisas y ensayas.](docs/images/from-thesis-to-defense.es.svg)
 
-UTEM undergraduate students of any program who are preparing their thesis defense ("defensa de título") and want slides in the institutional style, a speaker script with times and a rehearsal plan.
+## La idea en un minuto
 
-## Use it
+Terminaste tu tesis y en unas semanas la presentas ante una comisión. Tienes que resumir muchas páginas en pocos minutos, con el estilo de la universidad.
 
-1. Press **Use this template** on GitHub to create your own repository. Keep it private while your thesis is not public.
-2. Install Python 3.11, then run once:
-   ```bash
-   pip install -r requirements.txt
-   ```
-3. Create a `thesis` folder and put the PDF of your thesis in it. Git ignores that folder.
-4. Open Claude Code in the repository and run `/build-defense`. It writes `content/01-defensa.yml` and `content/02-ensayos.md`.
-5. Review the text, complete every [bracket] and add your images to `figures/`.
-6. Build the presentation:
-   ```bash
-   python scripts/build_deck.py
-   ```
-   It writes `build/defensa.pptx`, with the speaker script in the notes, and `build/guion.md`.
+Con esta plantilla:
 
-Run `python scripts/build_deck.py --models` to list the 17 slide patterns and their fields. Without Claude Code, edit `content/01-defensa.yml` by hand, or open `templates/utem-defense-template.potx` in PowerPoint and copy the patterns you need.
+1. **📄 Entrega** tu tesis a Claude Code.
+2. **✍️ Recibe** un primer borrador de las láminas, el guion y el plan de ensayos.
+3. **🔍 Revisa** el texto y completa lo que falta. Los datos que no estén quedan entre corchetes.
+4. **⏱️ Ensaya** con reloj.
 
-## How it works
+## Palabras que vas a encontrar
 
-`docs/how-it-works.md` explains the main flow from start to finish, each part with its path, where to start reading the code and how to check that it works.
+| Palabra | Qué significa |
+| --- | --- |
+| UTEM | Universidad Tecnológica Metropolitana. |
+| Claude Code | Un asistente de inteligencia artificial que lee y escribe archivos en tu computador. |
+| Guion | Lo que vas a decir en cada lámina. |
+| Modelo de lámina | Una lámina con el diseño hecho, donde va tu texto. |
+| Terminal | La ventana donde se dan órdenes escritas al computador. |
 
-## Status
+## Inicio rápido
 
-Usable draft. The catalog, the build, the guide and the Claude Code skill work. CI builds the example content on every pull request.
+Necesitas una cuenta de GitHub, [Git](https://git-scm.com/downloads) y [Python](https://www.python.org/downloads/) 3.11. Para el borrador automático, también [Claude Code](https://claude.com/claude-code).
 
-## Layout
-
-- `content/`: the guide, the slide content and the rehearsal plan, in Spanish.
-- `templates/`: the slide catalog, the UTEM logos and the UTEM visual identity manual.
-- `figures/`: the images your slides use.
-- `scripts/`: the build script and the catalog script.
-- `tests/`: tests of the build script.
-- `bibliography/`: references, if your slides cite any.
-- `docs/`: goals, how it works, references, glossary, decisions.
-
-## Contributing
-
-Tasks use the Task issue form. Pull requests follow `.github/pull_request_template.md`. Rules for people and AI tools are in `AGENTS.md`.
-
-## Standard
-
-This repository follows `SVN11X/standards@v1` with the `docs` profile. `AGENTS.md` is generated, so do not edit it by hand. To regenerate it or run the check locally:
+1. Pulsa **Use this template** en GitHub para crear tu copia. Déjala privada si tu tesis todavía no es pública.
+2. Descarga tu copia, abre una terminal en su carpeta e instala lo necesario:
 
 ```bash
-pip install pyyaml
-git clone --depth 1 --branch v1.31.0 https://github.com/SVN11X/standards .standards
-python .standards/scripts/standard.py agents .
-python .standards/scripts/standard.py check .
+pip install -r requirements.txt
 ```
 
-## License
+3. Crea la carpeta `thesis` y guarda ahí el PDF de tu tesis. Esa carpeta no se sube a GitHub.
+4. Abre Claude Code en la carpeta y escribe `/build-defense`.
+5. Revisa el texto y arma la presentación:
 
-CC-BY-4.0. See LICENSE. The UTEM logos and the visual identity manual in `templates/` belong to Universidad Tecnológica Metropolitana and are not covered by this license.
+```bash
+python scripts/build_deck.py
+```
+
+Con el contenido de ejemplo aparece algo así, además de avisos sobre lo que falta:
+
+```text
+Wrote ...build\defensa.pptx (18 slides) and ...build\guion.md. Visible slides: 665 s.
+```
+
+Sin Claude Code puedes editar `content/01-defensa.yml` a mano.
+
+## Un paso más: qué pasa por dentro
+
+![Un archivo tiene el texto de cada lámina, un programa lo copia en los modelos y crea la presentación con su guion.](docs/images/how-it-works.es.svg)
+
+El texto de cada lámina vive en un archivo. Un programa copia uno de los 17 modelos, lo llena con ese texto y guarda el guion en las notas. También avisa si te pasas del tiempo.
+
+## Para profundizar
+
+| Si quieres | Lee |
+| --- | --- |
+| Preparar la defensa paso a paso | [Guía](content/00-guia.md) |
+| Entender el programa | [Cómo funciona (en inglés)](docs/how-it-works.md) |
+| Ver todos los pasos y carpetas | [Referencia (en inglés)](docs/reference.md) |
+
+## Contribuir
+
+Abre una tarea en la pestaña Issues. Las reglas están en [AGENTS.md](AGENTS.md) y los comandos para revisar el repositorio en la [referencia](docs/reference.md#standard).
+
+## Licencia
+
+[CC-BY-4.0](LICENSE), que permite usar y adaptar el contenido si das crédito. Los logos y el manual de identidad de `templates/` pertenecen a la UTEM y no están cubiertos por esta licencia.

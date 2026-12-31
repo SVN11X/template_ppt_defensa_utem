@@ -1,0 +1,25 @@
+# The content of each image. The style and the icons live in SVN11X/standards. Never edit an SVG by hand.
+# From a clone of standards: python scripts/diagrams.py build --folder ../template_ppt_defensa_utem/docs/images
+
+diagrams:
+  from-thesis-to-defense:
+    format: steps
+    title: {es: "¿Cómo llegas a tu defensa?", en: "How do you get to your defense?"}
+    alt:
+      es: "Tres pasos: entregas tu tesis, la IA escribe un borrador y tú lo revisas y ensayas."
+      en: "Three steps: you give your thesis, the AI writes a draft and you review it and rehearse."
+    cards:
+      - {role: neutral, icon: thesis, es: ["Tu tesis", "en PDF"], en: ["Thesis", "as a PDF"]}
+      - {role: work, icon: ai, es: ["Borrador", "lo hace la IA"], en: ["Draft", "by the AI"]}
+      - {role: person, icon: study, es: ["Tú revisas", "y ensayas"], en: ["You review", "and rehearse"]}
+
+  how-it-works:
+    format: steps
+    title: {es: "¿Cómo se arma la presentación?", en: "How is the deck built?"}
+    alt:
+      es: "Un archivo tiene el texto de cada lámina, un programa lo copia en los modelos y crea la presentación con su guion."
+      en: "A file holds the text of each slide, a program copies it into the patterns and creates the deck with its script."
+    cards:
+      - {role: person, icon: document, es: ["Tu texto", "en un archivo"], en: ["Your text", "in a file"]}
+      - {brand: python, es: ["Python", "llena modelos"], en: ["Python", "fills patterns"]}
+      - {role: ok, icon: slides, es: ["Láminas", "y guion"], en: ["Slides", "and script"]}
